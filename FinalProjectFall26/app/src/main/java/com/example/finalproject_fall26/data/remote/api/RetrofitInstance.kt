@@ -10,7 +10,7 @@ import retrofit2.converter.gson.GsonConverterFactory
  * and create their own API service interfaces and response data classes in Milestone 1.
  */
 object RetrofitInstance {
-    private const val BASE_URL = "https://jsonplaceholder.typicode.com/" // TODO: Replace with your approved API base URL
+    private const val BASE_URL = "https://api.geoapify.com/" // TODO: Replace with your approved API base URL
 
     val retrofit: Retrofit by lazy {
         Retrofit.Builder()
@@ -18,7 +18,9 @@ object RetrofitInstance {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
-
+val apiService: GeoapifyApiService by lazy {
+    retrofit.create(GeoapifyApiService::class.java)
+}
     // Example API service lazy property placeholder:
     // val apiService: MyApiService by lazy {
     //     retrofit.create(MyApiService::class.java)

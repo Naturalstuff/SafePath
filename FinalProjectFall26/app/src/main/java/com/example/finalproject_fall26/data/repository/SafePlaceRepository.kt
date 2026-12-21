@@ -1,7 +1,8 @@
 package com.example.finalproject_fall26.data.repository
 
-import com.google.firebase.firestore.FirebaseFirestore
+import com.example.finalproject_fall26.BuildConfig
 import com.example.finalproject_fall26.data.remote.api.RetrofitInstance
+import com.example.finalproject_fall26.data.remote.model.GeoapifyResponse
 
 /**
  * Example Repository structure.
@@ -23,6 +24,14 @@ import com.example.finalproject_fall26.data.remote.api.RetrofitInstance
  *    - Use FirebaseFirestore to query or listen to data from Firestore.
  *    - Example: FirebaseFirestore.getInstance().collection("items").get()
  */
-class ExampleRepository {
+class SafePlaceRepository {
     // TODO: Implement API requests and Firestore operations for your approved project.
+    suspend fun getNearbyHospitals(latitude: Double, longitude: Double,radiusMetres: Int = 5000): GeoapifyResponse {
+val filter = "circle:$longitude,$latitude,$radiusMetres"
+val bias = "proximity:$longitude,$latitude"
+return RetrofitInstance.apiService.getNearbyPlaces( "healthcare.hospital",
+filter = filter,
+    bias= bias,
+    apiKey = BuildConfig.GEOAPIFY_API_KEY)
+    }
 }

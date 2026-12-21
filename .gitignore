@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Ignore generated and private files in every project
+**/.idea/
+**/build/
+**/
+Local.properties
