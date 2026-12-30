@@ -25,6 +25,7 @@ data class SafePlaceUiState(
     val isLoading: Boolean = false,
     val places: List<PlaceFeature> = emptyList(),
     val errorMessage: String? = null,
+    val isLoadingSavedPlaces: Boolean = true,
     val savedPlaces: List<SafePlace> = emptyList(),
     val savedPlacesError: String? = null
 )
@@ -76,23 +77,23 @@ viewModelScope.launch {
     fun loadSavedPlaces(){
         viewModelScope.launch{
             _uiState.update{
-                it.copy(savedPlacesError = null)
+                it.copy(isLoadingSavedPlaces = true, savedPlacesError = null)
             }
             val signIn = repository.ensureAnonymousUser()
             if (signIn.isFailure){
                 _uiState.update{
-                    it.copy(savedPlacesError = "Unable to sign in to load saved places")
+                    it.copy(isLoadingSavedPlaces = false,savedPlacesError = "Unable to sign in to load saved places")
                 }
                 return@launch
             }
             repository.getSavedPlaces() .onSuccess {
                 places ->
                 _uiState.update {
-                    it.copy(savedPlaces = places)
+                    it.copy(isLoadingSavedPlaces= false, savedPlaces  = places)
                 }
             } .onFailure {
                 _uiState.update {
-                    it.copy(savedPlacesError = "Unable to load saved places")
+                    it.copy(isLoadingSavedPlaces= false, savedPlacesError = "Unable to load saved places")
                 }
             }
         }}

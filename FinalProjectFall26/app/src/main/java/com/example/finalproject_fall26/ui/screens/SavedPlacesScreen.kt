@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.finalproject_fall26.viewmodel.SafePlaceViewModel
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.CircularProgressIndicator
 
 @Composable
 fun SavedPlacesScreen(
@@ -39,11 +40,14 @@ fun SavedPlacesScreen(
         Text("Saved Places", style = MaterialTheme.typography.headlineSmall)
 
         val error = state.savedPlacesError
-        if (error != null) {
+        when {
+            state.isLoadingSavedPlaces -> CircularProgressIndicator()
+        error != null ->
             Text(error, color = MaterialTheme.colorScheme.error)
-        }
-
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            state.savedPlaces.isEmpty() ->
+                Text("no saved places yet")
+            else -> {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(state.savedPlaces) { place ->
                 Column {
                     Text(place.name, style = MaterialTheme.typography.titleMedium)
@@ -52,4 +56,4 @@ fun SavedPlacesScreen(
             }
         }
     }
-}
+}}}
