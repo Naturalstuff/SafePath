@@ -28,13 +28,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.finalproject_fall26.viewmodel.SafePlaceViewModel
+import com.example.finalproject_fall26.data.model.SafePlace
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    onNavigateToDetail: () -> Unit = {},
+    onNavigateToDetail: (SafePlace) -> Unit = {},
+    onNavigateToSavedPlaces: () -> Unit = {},
+    onNavigateToSafetyMap: () -> Unit = {},
     viewModel: SafePlaceViewModel = viewModel()
-) {
+)
+
+{
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
@@ -80,6 +85,7 @@ fun HomeScreen(
                             modifier = Modifier.height(16.dp)
                         )
 
+
                         Button(
                             onClick = {
                                 viewModel.loadNearbyHospitals()
@@ -112,15 +118,27 @@ fun HomeScreen(
                             Text("Search Again")
                         }
                     }
+
                 }
 
                 else -> {
+
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(16.dp),
                         verticalArrangement =
                             Arrangement.spacedBy(12.dp)
                     ) {
+                        item {
+                            Button(onClick = onNavigateToSavedPlaces) {
+                                Text("Saved Places")
+                            }
+                        }
+                        item{
+                            Button (onClick = onNavigateToSafetyMap){
+                                Text ("Safety Map")
+                            }
+                        }
                         item {
                             Text(
                                 text = "Nearby Hospitals",
@@ -144,8 +162,25 @@ fun HomeScreen(
                         items(uiState.places) { place ->
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                onClick = onNavigateToDetail
-                            ) {
+                                onClick = {
+                                    onNavigateToDetail(
+                                        SafePlace(
+                                            id = place.properties.place_id.orEmpty(),
+                                            name = place.properties.name ?: "Hospital",
+                                            address = place.properties.formatted
+                                                ?: place.properties.address.orEmpty(),
+                                            category = "healthcare.hospital",
+                                            latitude = place.properties.lat
+                                                ?: place.geometry.coordinates.getOrNull(1) ?: 0.0,
+                                            longitude = place.properties.lon
+                                                ?: place.geometry.coordinates.getOrNull(0) ?: 0.0,
+                                            distance = place.properties.distance ?: 0
+                                        )
+                                    )
+                                }
+                            )
+
+                            {
                                 Column(
                                     modifier = Modifier.padding(16.dp)
                                 ) {
@@ -169,8 +204,7 @@ fun HomeScreen(
                                                 ?: "Address unavailable"
                                     )
 
-                                    place.properties.distance?.let {
-                                            distance ->
+                                    place.properties.distance?.let { distance ->
                                         Spacer(
                                             modifier =
                                                 Modifier.height(6.dp)
@@ -186,21 +220,21 @@ fun HomeScreen(
                                 }
                             }
                         }
-
-                        item {
-                            Button(
-                                onClick = {
-                                    viewModel.loadNearbyHospitals()
-                                },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text("Refresh Hospitals")
+                                    item {
+                                        Button(
+                                            onClick = {
+                                                viewModel.loadNearbyHospitals()
+                                            },
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Text("Refresh Hospitals")
+                                        }
                             }
                         }
                     }
                 }
             }
-        }
-    }
-}
+        }}
+
+
 

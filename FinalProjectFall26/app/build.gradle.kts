@@ -28,6 +28,15 @@ android {
     }
 
     defaultConfig {
+        val mapsProperties = Properties()
+        val localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.isFile){
+            localPropertiesFile.inputStream().use{
+                mapsProperties.load(it)
+            }
+        }
+        manifestPlaceholders["MAPS_API_KEY"] = mapsProperties.getProperty("MAPS_API_KEY", "")
+
         applicationId = "com.example.finalproject_fall26"
         minSdk = 24
         targetSdk = 37
@@ -78,6 +87,7 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation(libs.androidx.camera.camera2.pipe)
+    implementation(libs.maps.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

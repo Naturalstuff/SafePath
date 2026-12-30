@@ -93,7 +93,7 @@ class MainActivity : ComponentActivity() {
                         error
                     )
                 }
-
+        }
         setContent {
             FinalProjectFall26Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -102,6 +102,9 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-            }}}}}
+            }
+        }
+    }
+}
 
 
