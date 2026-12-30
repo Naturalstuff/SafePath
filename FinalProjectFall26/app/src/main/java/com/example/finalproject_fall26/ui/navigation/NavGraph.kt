@@ -65,8 +65,9 @@ fun SetupNavGraph(modifier: Modifier = Modifier) {
             )
         }
         composable (Screen.SavedPlaces.route){
-            SavedPlacesScreen(viewModel = viewModel()
-
+            SavedPlacesScreen(viewModel = viewModel(),
+            onBackClick= {navController.popBackStack()
+            }
             )
         }
         composable(Screen.SafetyMap.route){

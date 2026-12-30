@@ -15,10 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.finalproject_fall26.viewmodel.SafePlaceViewModel
+import androidx.compose.material3.TextButton
 
 @Composable
 fun SavedPlacesScreen(
     viewModel: SafePlaceViewModel,
+    onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -31,6 +33,9 @@ fun SavedPlacesScreen(
         modifier = modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        TextButton(onClick = onBackClick) {
+            Text("Go Back")
+        }
         Text("Saved Places", style = MaterialTheme.typography.headlineSmall)
 
         val error = state.savedPlacesError
